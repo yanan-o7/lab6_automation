@@ -9,8 +9,11 @@ def browser():
     chrome_options.add_argument("--no-sandbox")
     chrome_options.add_argument("--disable-dev-shm-usage")
     chrome_options.add_argument("--window-size=1920,1080")
+    
+    # ДОБАВЛЯЕМ HEADLESS РЕЖИМ (обязательно для GitHub Actions)
+    chrome_options.add_argument("--headless=new") 
 
-    # Selenium сам найдёт и скачает нужный драйвер
+    # Запускаем
     driver = webdriver.Chrome(options=chrome_options)
 
     driver.implicitly_wait(10)
